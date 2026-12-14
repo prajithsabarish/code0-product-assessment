@@ -21,10 +21,11 @@
     </div>
     <section class="toolbar" aria-label="Trace settings">
       <div class="snapshot"><span class="dot"></span> Indexed snapshot <code>26d48e0</code></div>
+      <label class="scenario" for="client">Client <select id="client"><option value="sync">Sync</option><option value="async">Async</option></select></label>
       <label class="scenario"><input id="modified" type="checkbox"> Simulate an edited local file</label>
     </section>
     <div class="workspace">
-      <section class="panel"><div class="panel-head"><h2>Request path</h2><span>Sync client</span></div><ol id="trace" aria-label="Redirect trace"></ol></section>
+      <section class="panel"><div class="panel-head"><h2>Request path</h2><span id="client-label">Sync client</span></div><ol id="trace" aria-label="Redirect trace"></ol></section>
       <section class="panel evidence" aria-labelledby="evidence-title">
         <div class="panel-head"><h2 id="evidence-title">Relationship evidence</h2></div>
         <div class="detail" aria-live="polite">
@@ -36,11 +37,21 @@
         </div>
       </section>
     </div>
+    <section class="panel local-check" aria-labelledby="file-title">
+      <div class="panel-head"><h2 id="file-title">Compare a local file</h2></div>
+      <div class="detail">
+        <p>Choose <code>httpx/_client.py</code> from your checkout. The check runs in this browser.</p>
+        <label for="local-file">Local Python file</label>
+        <input id="local-file" type="file" accept=".py">
+        <button class="secondary" id="clear-local" type="button" hidden>Clear file</button>
+        <p id="file-status" role="status">No local file selected.</p>
+      </div>
+    </section>
   </main>
   <dialog id="viewer" aria-labelledby="viewer-title">
     <div class="dialog-head"><h2 id="viewer-title"></h2><form method="dialog"><button class="secondary" aria-label="Close dialog">Close</button></form></div>
     <section id="mismatch" hidden>
-      <p>The simulated editor buffer differs from the indexed snapshot. Open the indexed source to verify the original call site.</p>
+      <p id="mismatch-description"></p>
       <div class="actions"><button class="primary" id="open-indexed">Open indexed source</button><form method="dialog"><button class="secondary">Back to trace</button></form></div>
     </section>
     <section id="source" hidden>
