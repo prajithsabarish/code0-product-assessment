@@ -12,4 +12,4 @@
 
 [Evaluation repository: encode/httpx at 0.28.1](https://github.com/encode/httpx/tree/26d48e0634e6ee9cdc0533996db289ce4b430177)
 
-**Evidence status:** Five live Code0 interactions are documented with independent checks. The HTTPX checkout was verified locally. Git detection blocked indexing and Functions, and the selected Copilot provider returned a CLI prerequisite error.
+**Evidence status:** HTTPX indexed successfully. The reflection documents five successful Code0 examples with independent source checks. The local release was 0.28.1, and the graph used the separately verified default-branch snapshot e347fb5.

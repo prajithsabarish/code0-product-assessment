@@ -6,7 +6,7 @@
 
 ## 1. Problem and objectives
 
-Before editing unfamiliar code, a developer needs to establish where a feature path comes from, when it applies and whether it matches the code in the editor. In HTTPX a direct call and a runtime-selected transport can both appear in a feature narrative. Confusing the two changes which implementation the developer inspects. The existence and frequency of this failure in Code0 require authenticated validation.
+Before editing unfamiliar code, a developer needs to establish where a feature path comes from, when it applies and whether it matches the code in the editor. In HTTPX a direct call and a runtime-selected transport can both appear in a feature narrative. Confusing the two changes which implementation the developer inspects. The live study found a library-level import map and a visible difference between the indexed commit and local checkout. The pilot still needs to measure how often that revision difference or an ambiguous target leads to an incorrect explanation.
 
 - Let developers verify a critical relationship at its original source and revision in two actions or fewer from the trace.
 - Make conditional or missing information visible at the point a developer would otherwise infer a connection.
