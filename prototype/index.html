@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trace Evidence · HTTPX</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./snapshot.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span aria-hidden="true">↳</span> Trace Evidence</div>
+    <a href="https://github.com/encode/httpx/tree/26d48e0634e6ee9cdc0533996db289ce4b430177">encode / httpx ↗</a>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="eyebrow">HTTPX / FEATURE MAPPING PROTOTYPE</p>
+      <h1>Follow a redirect.</h1>
+      <p>Inspect a connection to see its source, indexed revision, and how the target is resolved.</p>
+    </div>
+    <section class="toolbar" aria-label="Trace settings">
+      <div class="snapshot"><span class="dot"></span> Indexed snapshot <code>26d48e0</code></div>
+      <label class="scenario"><input id="modified" type="checkbox"> Simulate an edited local file</label>
+    </section>
+    <div class="workspace">
+      <section class="panel"><div class="panel-head"><h2>Request path</h2><span>Sync client</span></div><ol id="trace" aria-label="Redirect trace"></ol></section>
+      <section class="panel evidence" aria-labelledby="evidence-title">
+        <div class="panel-head"><h2 id="evidence-title">Relationship evidence</h2></div>
+        <div class="detail" aria-live="polite">
+          <span id="status" class="badge"></span>
+          <h3 id="edge-title"></h3><p id="explanation"></p>
+          <dl><dt>Call site</dt><dd><code id="location"></code></dd><dt>Indexed commit</dt><dd><code title="26d48e0634e6ee9cdc0533996db289ce4b430177">26d48e0</code></dd></dl>
+          <button class="primary" id="open-source" disabled>Open call site <span aria-hidden="true">↗</span></button>
+          <p id="load-error" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-head"><h2 id="viewer-title"></h2><form method="dialog"><button class="secondary" aria-label="Close dialog">Close</button></form></div>
+    <section id="mismatch" hidden>
+      <p>The simulated editor buffer differs from the indexed snapshot. Open the indexed source to verify the original call site.</p>
+      <div class="actions"><button class="primary" id="open-indexed">Open indexed source</button><form method="dialog"><button class="secondary">Back to trace</button></form></div>
+    </section>
+    <section id="source" hidden>
+      <p id="source-context"></p>
+      <pre tabindex="0"><code id="source-lines"></code></pre>
+      <a id="github-source" target="_blank" rel="noopener noreferrer">Open pinned source on GitHub ↗</a>
+    </section>
+  </dialog>
+</body>
+</html>
